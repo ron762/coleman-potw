@@ -1,1 +1,16 @@
-{"latest": null, "deals": {}}
+{
+  "latest": "carseldine",
+  "deals": {
+    "carseldine": {
+      "lot_estate": "Five-Studio Rooming House, Carseldine QLD",
+      "location_line": "Metropolitan Brisbane, 14 km north of the CBD.",
+      "yield": "8.57%",
+      "rent": "$2,040",
+      "vacancy": "0.6%",
+      "pitch_html": "Five income streams on one freehold title. A standard house in this suburb returns 3.4% gross; letting the same land five ways returns 8.57%. <strong>One vacancy costs a fifth of the rent roll, not all of it.</strong>",
+      "campaign": "POTW-Jul-2026-Carseldine",
+      "updated": "2026-07-31",
+      "brief": "briefs/carseldine.pdf"
+    }
+  }
+}
