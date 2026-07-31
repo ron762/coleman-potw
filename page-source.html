@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property of the Week — Coleman Invest</title>
+<!--
+  COLEMAN INVEST — PROPERTY OF THE WEEK (evergreen funnel page)
+  Built on the official Brand Reference tokens from colemaninvest.au.
+  Page never changes; deals.json does. Loader at the bottom.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2240; --deep:#071833; --copper:#B8825A;
+    --slate:#4A5560; --cream:#F6F2EA; --beige:#DCD5C6;
+    --on-navy:#F6F2EA; --on-navy-muted:rgba(246,242,234,.72);
+    --border-on-navy:rgba(246,242,234,.18);
+    --serif:"Playfair Display",Georgia,serif;
+    --sans:"Montserrat","Segoe UI",system-ui,sans-serif;
+    --shadow-md:0 4px 12px rgba(7,24,51,.08);
+    --shadow-lg:0 12px 32px rgba(7,24,51,.10);
+    --ease:cubic-bezier(.2,0,0,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:var(--sans);background:var(--cream);color:var(--navy);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--navy);color:var(--cream);}
+  img{display:block;max-width:100%;}
+
+  .shell{max-width:760px;margin:0 auto;padding:0 clamp(22px,5vw,48px);}
+
+  /* ── Navy hero ── */
+  .hero{
+    background:linear-gradient(180deg,var(--deep) 0%,var(--navy) 100%);
+    color:var(--on-navy);
+    padding:0 0 64px;
+  }
+  .hero-media{width:100%;height:clamp(160px,30vw,300px);object-fit:cover;display:none;}
+  .hero-media.show{display:block;}
+  .topbar{padding:44px 0 0;display:flex;justify-content:center;}
+  .topbar img{width:132px;height:auto;}
+  .hero-body{text-align:center;padding-top:52px;}
+  .eyebrow{
+    font-size:12px;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--copper);line-height:1;
+  }
+  .eyebrow::after{
+    content:"";display:block;width:48px;height:1px;
+    background:var(--copper);margin:20px auto 0;
+  }
+  h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(2.1rem,5.6vw,3.4rem);
+    line-height:1.08;letter-spacing:-0.01em;
+    margin:34px 0 16px;
+  }
+  .loc{
+    font-size:16px;font-weight:400;color:var(--on-navy-muted);
+    line-height:1.55;
+  }
+
+  /* ── Stat band (in hero, brief-cover style) ── */
+  .stats{
+    display:flex;justify-content:center;
+    border-top:1px solid var(--border-on-navy);
+    border-bottom:1px solid var(--border-on-navy);
+    margin-top:46px;padding:30px 0;
+  }
+  .stat{flex:1;text-align:center;padding:0 10px;}
+  .stat + .stat{border-left:1px solid var(--border-on-navy);}
+  .stat .n{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1;
+    letter-spacing:-0.01em;color:var(--copper);
+    display:block;
+  }
+  .stat .l{
+    display:block;margin-top:12px;
+    font-size:11px;font-weight:500;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--on-navy-muted);
+  }
+
+  /* ── Cream body ── */
+  .pitch{
+    padding:64px 0 0;text-align:center;
+  }
+  .pitch p{
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:clamp(1.25rem,3vw,1.5rem);line-height:1.45;
+    letter-spacing:-0.005em;color:var(--navy);
+    max-width:600px;margin:0 auto;
+  }
+  .pitch strong{font-style:italic;font-weight:500;color:var(--copper);}
+
+  .inside{padding:56px 0 0;}
+  .inside h2{
+    font-size:12px;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--copper);
+    text-align:center;margin-bottom:30px;line-height:1;
+  }
+  .inside ul{
+    list-style:none;columns:2;column-gap:40px;
+    max-width:600px;margin:0 auto;
+  }
+  .inside li{
+    font-size:15px;font-weight:400;line-height:1.5;color:var(--slate);
+    padding:10px 0 10px 24px;position:relative;break-inside:avoid;
+  }
+  .inside li::before{
+    content:"";position:absolute;left:0;top:20px;
+    width:10px;height:1px;background:var(--copper);
+  }
+  @media(max-width:540px){.inside ul{columns:1;}}
+
+  /* ── Gate card ── */
+  .gate-wrap{padding:60px 0 0;}
+  .gate{
+    background:#FFFFFF;border:1px solid var(--beige);
+    box-shadow:var(--shadow-lg);
+    padding:clamp(34px,6vw,52px) clamp(26px,5.5vw,52px) clamp(30px,5vw,44px);
+    text-align:center;
+  }
+  .gate::before{
+    content:"";display:block;width:100%;height:3px;
+    background:var(--copper);margin:calc(clamp(34px,6vw,52px) * -1) 0 clamp(34px,6vw,52px);
+    transform:translateY(-1px);
+  }
+  .gate h3{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(1.6rem,4vw,2rem);line-height:1.15;
+    letter-spacing:-0.005em;color:var(--navy);
+    margin-bottom:12px;
+  }
+  .gate > p{
+    font-size:15px;font-weight:400;line-height:1.6;color:var(--slate);
+    margin-bottom:30px;
+  }
+  .ghl-form-slot iframe{
+    width:100%;border:none;min-height:520px;background:transparent;
+  }
+  .fine{
+    font-size:13px;font-weight:400;color:var(--slate);opacity:.75;
+    margin-top:16px;line-height:1.5;
+  }
+  .txt-cta{
+    margin-top:28px;padding-top:26px;
+    border-top:1px solid var(--beige);
+    font-size:15px;font-weight:400;color:var(--slate);
+  }
+  .txt-cta a{
+    color:var(--copper);text-decoration:none;
+    border-bottom:1px solid currentColor;font-weight:500;
+    transition:opacity .2s var(--ease);
+  }
+  .txt-cta a:hover{opacity:.78;}
+
+  /* ── Footer ── */
+  footer{
+    margin-top:80px;border-top:1px solid var(--beige);
+    padding:34px 0 46px;text-align:center;
+  }
+  footer .fmark{
+    font-size:11px;font-weight:600;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--navy);
+  }
+  footer .fmark span{color:var(--copper);}
+  footer p{
+    font-size:13px;color:var(--slate);opacity:.8;
+    margin-top:12px;line-height:1.6;
+  }
+  footer a{color:var(--copper);text-decoration:none;border-bottom:1px solid currentColor;}
+
+  @media (prefers-reduced-motion: no-preference){
+    .hero-body,.stats,.pitch,.inside,.gate-wrap{
+      animation:rise .7s var(--ease) both;
+    }
+    .stats{animation-delay:.08s}
+    .pitch{animation-delay:.14s}
+    .inside{animation-delay:.2s}
+    .gate-wrap{animation-delay:.26s}
+    @keyframes rise{
+      from{opacity:0;transform:translateY(14px)}
+      to{opacity:1;transform:none}
+    }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <img class="hero-media" id="d-hero" alt="" src="">
+  <div class="shell">
+    <div class="topbar">
+      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+CgoKPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHdpZHRoPSI5My4xMzMzbW0iIGhlaWdodD0iNjYuMDMzM21tIiB2ZXJzaW9uPSIxLjEiIHN0eWxlPSJzaGFwZS1yZW5kZXJpbmc6Z2VvbWV0cmljUHJlY2lzaW9uOyB0ZXh0LXJlbmRlcmluZzpnZW9tZXRyaWNQcmVjaXNpb247IGltYWdlLXJlbmRlcmluZzpvcHRpbWl6ZVF1YWxpdHk7IGZpbGwtcnVsZTpldmVub2RkOyBjbGlwLXJ1bGU6ZXZlbm9kZCIgdmlld0JveD0iMCAwIDkzMTMuMzQgNjYwMy4zNCIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHhtbG5zOnhvZG09Imh0dHA6Ly93d3cuY29yZWwuY29tL2NvcmVsZHJhdy9vZG0vMjAwMyI+CiA8ZGVmcz4KICAKIDwvZGVmcz4KIDxnIGlkPSJMYXllcl94MDAyMF8xIj4KICA8bWV0YWRhdGEgaWQ9IkNvcmVsQ29ycElEXzBDb3JlbC1MYXllciI+PC9tZXRhZGF0YT4KICA8ZyBpZD0iXzZXVCI+CiAgIDxwb2x5Z29uIGZpbGw9IiNGNkYyRUEiIGZpbGwtcnVsZT0ibm9uemVybyIgcG9pbnRzPSI5MjIuNzMsNjU5OC4zOSA4NDEuOSw2NTk4LjM5IDg0MS45LDYxMDUuMzcgOTIyLjczLDYxMDUuMzcgIj48L3BvbHlnb24+CiAgIDxwb2x5Z29uIGZpbGw9IiNGNkYyRUEiIGZpbGwtcnVsZT0ibm9uemVybyIgcG9pbnRzPSIyNDk4LjE5LDY1OTguMzggMjQxNy4zNiw2NTk4LjM4IDIxNzMuOTcsNjIzMC4yNSAyMTczLjk3LDY1OTguMzggMjA5My4xNSw2NTk4LjM4IDIwOTMuMTUsNjEwNC42OSAyMTczLjk3LDYxMDQuNjkgMjQxNy4zNiw2NDcyLjEzIDI0MTcuMzYsNjEwNC42OSAyNDk4LjE5LDYxMDQuNjkgIj48L3BvbHlnb24+CiAgIDxwb2x5Z29uIGZpbGw9IiNGNkYyRUEiIGZpbGwtcnVsZT0ibm9uemVybyIgcG9pbnRzPSI0MDkzLjUyLDYxMDUuMzcgMzkwOC4zMiw2NTk4LjQgMzgxNC43Myw2NTk4LjQgMzYyOC44Myw2MTA1LjM3IDM3MTUuNDUsNjEwNS4zNyAzODYxLjUzLDY1MTUuNCA0MDA4LjM2LDYxMDUuMzcgIj48L3BvbHlnb24+CiAgIDxwb2x5Z29uIGZpbGw9IiNGNkYyRUEiIGZpbGwtcnVsZT0ibm9uemVybyIgcG9pbnRzPSI1MzA1LjczLDYxNzAuNjUgNTMwNS43Myw2MzE1LjM3IDU0NzUuOTEsNjMxNS4zNyA1NDc1LjkxLDYzODEuMzcgNTMwNS43Myw2MzgxLjM3IDUzMDUuNzMsNjUzMi40MyA1NDk3LjIzLDY1MzIuNDMgNTQ5Ny4yMyw2NTk4LjM5IDUyMjQuODEsNjU5OC4zOSA1MjI0LjgxLDYxMDQuNyA1NDk3LjIzLDYxMDQuNyA1NDk3LjIzLDYxNzAuNjUgIj48L3BvbHlnb24+CiAgIDxwYXRoIGZpbGw9IiNGNkYyRUEiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTY3MzMuNTQgNjU4NS45N2MtMjYuNDYsLTExLjU5IC00Ny4yNiwtMjguMDEgLTYyLjMzLC00OS4yOCAtMTUuMTYsLTIxLjI5IC0yMi43NCwtNDYuMSAtMjIuNzQsLTc0LjQ4bDg2LjUzIDBjMS44NCwyMS4yMyAxMC4zMSwzOC43NCAyNS4xOCw1Mi40NCAxNC45MywxMy43NSAzNS43OSwyMC42MiA2Mi43OSwyMC42MiAyNy44OCwwIDQ5LjY3LC02Ljc4IDY1LjIsLTIwLjI0IDE1LjY0LC0xMy40NyAyMy40NSwtMzAuODQgMjMuNDUsLTUyLjExIDAsLTE2LjU3IC00Ljg0LC0zMC4wNCAtMTQuNDksLTQwLjQ5IC05Ljc2LC0xMC4zNSAtMjEuODEsLTE4LjQxIC0zNi4yNiwtMjQuMDYgLTE0LjQ1LC01LjcgLTM0LjM2LC0xMS44MSAtNTkuOTMsLTE4LjQ1IC0zMi4wOSwtOC41MiAtNTguMzEsLTE3LjE0IC03OC4zMywtMjUuODkgLTIwLjE1LC04Ljc1IC0zNy4yMywtMjIuMzcgLTUxLjQsLTQwLjgyIC0xNC4yNywtMTguNDYgLTIxLjMyLC00My4wMiAtMjEuMzIsLTczLjcxIDAsLTI4LjQ0IDcuMDUsLTUzLjI1IDIxLjMyLC03NC40OCAxNC4xNywtMjEuMzIgMzMuOTksLTM3LjYyIDU5LjU2LC00OC45NiAyNS40NiwtMTEuNCA1NS4wNywtMTcuMDQgODguNjMsLTE3LjA0IDQ3Ljc0LDAgODYuOTEsMTEuOSAxMTcuNDEsMzUuODMgMzAuNTUsMjMuODYgNDcuMzYsNTYuNjMgNTAuNyw5OC4yNGwtODkuMzkgMGMtMS4zOCwtMTcuOTkgLTkuOTUsLTMzLjMzIC0yNS40OCwtNDYuMTMgLTE1LjYyLC0xMi43NiAtMzYuMiwtMTkuMTYgLTYxLjc2LC0xOS4xNiAtMjMuMiwwIC00Mi4wMyw1LjkzIC01Ni43OCwxNy43NCAtMTQuNTgsMTEuODEgLTIxLjkzLDI4Ljg3IC0yMS45Myw1MS4wOSAwLDE1LjEgNC41NywyNy41MyAxMy43OSwzNy4yMyA5LjI4LDkuNyAyMC45NiwxNy4zNyAzNS4xMywyMy4wMiAxNC4yMSw1LjY5IDMzLjU2LDExLjg2IDU4LjE4LDE4LjUgMzIuNjIsOC45NCA1OS4yMiwxNy45OCA3OS44LDI2LjkzIDIwLjYxLDguOTggMzguMDgsMjIuODIgNTIuNTMsNDEuNTIgMTQuNCwxOC42OSAyMS42MSw0My41OSAyMS42MSw3NC44MSAwLDI1LjA4IC02Ljc0LDQ4LjcyIC0yMC4yNSw3MC45MyAtMTMuNDEsMjIuMjIgLTMzLjA5LDQwLjA2IC01OC44NCw1My41MyAtMjUuNzUsMTMuNTIgLTU2LjE2LDIwLjI0IC05MS4xNSwyMC4yNCAtMzMuMTgsMCAtNjIuOTgsLTUuNzkgLTg5LjQzLC0xNy4zN3oiPjwvcGF0aD4KICAgPHBvbHlnb24gZmlsbD0iI0Y2RjJFQSIgZmlsbC1ydWxlPSJub256ZXJvIiBwb2ludHM9Ijg0NzEuNDgsNjEwNS4zNyA4NDcxLjQ4LDYxNzEuMzMgODM0MC4yNyw2MTcxLjMzIDgzNDAuMjcsNjU5OC40IDgyNTkuMzUsNjU5OC40IDgyNTkuMzUsNjE3MS4zMyA4MTI3LjQxLDYxNzEuMzMgODEyNy40MSw2MTA1LjM3ICI+PC9wb2x5Z29uPgogICA8cGF0aCBmaWxsPSIjRjZGMkVBIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik03OTEuNCA0Njg5LjUyYzc3LjI1LDQzLjkxIDEzOC4wNywxMDQuNzMgMTgyLjUxLDE4Mi41MWwtMTU0LjUgMTA5LjA3Yy03MC42NywtMTEyLjEzIC0xNjYuMDksLTE2OC4xNSAtMjg2LjI4LC0xNjguMTUgLTkzLjg2LDAgLTE3MS4xMSwzMC43OSAtMjMxLjcxLDkyLjM2IC02MC41OCw2MS42NiAtOTAuODUsMTQwLjkgLTkwLjg1LDIzNy44MiAwLDk1Ljk0IDMwLjI3LDE3NC40MiA5MC44NSwyMzUuNTIgNjAuNiw2MS4xMSAxMzcuODUsOTEuNjEgMjMxLjcxLDkxLjYxIDEyMC4xOSwwIDIxNS42MSwtNTUuOTggMjg2LjI4LC0xNjguMTFsMTU0LjUgMTA5LjA4Yy00My40MSw3Ny43MiAtMTA0LDEzOC41OSAtMTgxLjc3LDE4Mi41MSAtNzcuNzcsNDMuOTMgLTE2NC41Nyw2NS45MSAtMjYwLjUyLDY1LjkxIC0xNDkuNDEsMCAtMjc1LjM4LC00OS43NyAtMzc3Ljg3LC0xNDkuMjMgLTEwMi41MywtOTkuNDcgLTE1My43NSwtMjIyLjM5IC0xNTMuNzUsLTM2OC44IDAsLTE0Ni40IDUxLjUsLTI2OS4zNSAxNTQuNSwtMzY4Ljc4IDEwMywtOTkuNDcgMjI5LjIyLC0xNDkuMjMgMzc4LjYzLC0xNDkuMjMgOTQuOTYsMCAxODEsMjEuOTggMjU4LjI3LDY1LjkxeiI+PC9wYXRoPgogICA8cGF0aCBmaWxsPSIjRjZGMkVBIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik0xNzYzLjAzIDQ5MDUuMzVjLTYwLjU5LDYxLjYxIC05MC44NiwxNDAuMzYgLTkwLjg2LDIzNi4yNiAwLDk2LjkzIDI5Ljk5LDE3NS45NyA5MC4xLDIzNy4wNyA2MC4wOCw2MS4wNiAxMzcuMDQsOTEuNjEgMjMwLjk1LDkxLjYxIDkxLjk1LDAgMTY4LjQsLTMwLjgzIDIyOS41LC05Mi40MSA2MS4xLC02MS41NyA5MS42MSwtMTQwLjMzIDkxLjYxLC0yMzYuMjcgMCwtOTUuOSAtMzAuNTEsLTE3NC42NSAtOTEuNjEsLTIzNi4yNiAtNjEuMSwtNjEuNjMgLTEzNy41NSwtOTIuNDMgLTIyOS41LC05Mi40MyAtOTIuODcsMCAtMTY5LjYsMzAuOCAtMjMwLjE5LDkyLjQzem02MDUuODYgLTEzMi41M2MxMDMuOTksOTkuNDcgMTU2LjAxLDIyMi4zOSAxNTYuMDEsMzY4Ljc5IDAsMTQ2LjQxIC01Mi4wMiwyNjkuMzYgLTE1Ni4wMSwzNjguNzkgLTEwNC4wMyw5OS41MiAtMjI5LjcyLDE0OS4xOSAtMzc3LjEyLDE0OS4xOSAtMTQ3LjQ0LDAgLTI3Mi42NiwtNDkuNjcgLTM3NS42NywtMTQ5LjE5IC0xMDIuOTksLTk5LjQzIC0xNTQuNSwtMjIyLjM4IC0xNTQuNSwtMzY4Ljc5IDAsLTE0Ni40IDUxLjUxLC0yNjkuMzIgMTU0LjUsLTM2OC43OSAxMDMuMDEsLTk5LjQ2IDIyOC4yMywtMTQ5LjE5IDM3NS42NywtMTQ5LjE5IDE0Ny40LDAgMjczLjA5LDQ5LjczIDM3Ny4xMiwxNDkuMTl6Ij48L3BhdGg+CiAgIDxwb2x5Z29uIGZpbGw9IiNGNkYyRUEiIGZpbGwtcnVsZT0ibm9uemVybyIgcG9pbnRzPSIzMjgwLjY3LDU0NTYuNjcgMzcxOC4zNyw1NDU2LjY3IDM3MTguMzcsNTY0MS40MyAzMDc2LjIyLDU2NDEuNDMgMzA3Ni4yMiw0NjQxLjgxIDMyODAuNjcsNDY0MS44MSAiPjwvcG9seWdvbj4KICAgPHBvbHlnb24gZmlsbD0iI0Y2RjJFQSIgZmlsbC1ydWxlPSJub256ZXJvIiBwb2ludHM9IjQ5MjAuOTcsNDgyNi41OSA0NDUyLjk0LDQ4MjYuNTkgNDQ1Mi45NCw1MDI5LjU4IDQ3OTYuNzksNTAyOS41OCA0Nzk2Ljc5LDUyMDMuNzEgNDQ1Mi45NCw1MjAzLjcxIDQ0NTIuOTQsNTQ1Ni42NSA0OTM5LjE1LDU0NTYuNjUgNDkzOS4xNSw1NjQxLjQyIDQyNDguNDksNTY0MS40MiA0MjQ4LjQ5LDQ2NDEuOCA0OTIwLjk3LDQ2NDEuOCAiPjwvcG9seWdvbj4KICAgPHBvbHlnb24gZmlsbD0iI0Y2RjJFQSIgZmlsbC1ydWxlPSJub256ZXJvIiBwb2ludHM9IjY0NzMuNDYsNDYyMy42MiA2NDczLjQ2LDU2NDEuNDYgNjI2OS4wMSw1NjQxLjQ2IDYyNjkuMDEsNTEwNi43OCA2MDE3LjU4LDU0MjMuMzYgNTk1MC45Miw1NDIzLjM2IDU2OTkuNDksNTEwNi43OCA1Njk5LjQ5LDU2NDEuNDYgNTQ5NS4wNCw1NjQxLjQ2IDU0OTUuMDQsNDYyMy42MiA1NTYxLjY2LDQ2MjMuNjIgNTk4NC4yNiw1MTY1Ljg1IDY0MDYuODEsNDYyMy42MiAiPjwvcG9seWdvbj4KICAgPHBhdGggZmlsbD0iI0Y2RjJFQSIgZmlsbC1ydWxlPSJub256ZXJvIiBkPSJNNzQ2Ny4wNCA1MDA2LjgzbC0xMzEuNzggMzM2LjIxIDI2My41NCAwIC0xMzEuNzYgLTMzNi4yMXptMjA0LjQ0IDUwNC4zNmwtNDA4Ljg5IDAgLTU2LjA3IDEzMC4yNyAtMjE5LjYxIDAgNDQ2Ljc5IC0xMDE3LjgzIDY4LjE3IDAgNDQ1LjI4IDEwMTcuODMgLTIxOS42MSAwIC01Ni4wNiAtMTMwLjI3eiI+PC9wYXRoPgogICA8cG9seWdvbiBmaWxsPSIjRjZGMkVBIiBmaWxsLXJ1bGU9Im5vbnplcm8iIHBvaW50cz0iOTMxMy4zNCw0NjQxLjggOTMxMy4zNCw1NjU5LjYzIDkyNDUuMTgsNTY1OS42MyA4NjY2LjU3LDUwNDEuNjcgODY2Ni41Nyw1NjQxLjQyIDg0NjIuMTIsNTY0MS40MiA4NDYyLjEyLDQ2MjMuNjIgODUyOC43OSw0NjIzLjYyIDkxMDguODksNTIzNy4wMyA5MTA4Ljg5LDQ2NDEuOCAiPjwvcG9seWdvbj4KICA8L2c+CiAgPGcgaWQ9Il82V0YiPgogICA8cGF0aCBmaWxsPSIjRjZGMkVBIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik00ODgzLjcgMzYzOS44NGMtNDgzLjQyLDAgLTkzOC42LC0xODcuNSAtMTI4MS43OCwtNTI3Ljk1bC03OS4xOCAtNzguNTcgNDczLjQ5IC00ODcuOTVjLTE2Ni4yNywtMjA0LjczIC0yNTYuNzYsLTQ1OC40NyAtMjU2Ljc2LC03MjUuNDggMCwtMjYyLjk2IDg4LjA4LC01MTMuNzQgMjUwLjA3LC03MTcuMWwtNDgwLjU1IC00ODAuNjkgNzguNTcgLTc5Ljc1YzM0NC43MywtMzQ5LjczIDgwNS4wNCwtNTQyLjM1IDEyOTYuMTQsLTU0Mi4zNSA0NzAuMDksMCA5MTYuMjMsMTc4LjY0IDEyNTYuMTcsNTAzLjA5bDgwLjg4IDc3LjE2IC02MDYuMjEgNjQ3LjM5IC04Mi4zNyAtNzguNThjLTE3My4yLC0xNjUuMjggLTQwMC41MywtMjU2LjMzIC02MzkuOTUsLTI1Ni4zMyAtMTU3LjQ3LDAgLTMxMy4wMSw0MC4xNyAtNDQ5LjY3LDExNi4xNGwtMTA5LjU5IC0xOTcuMmMxNzAuMTQsLTk0LjUyIDM2My41MiwtMTQ0LjUyIDU1OS4yNiwtMTQ0LjUyIDI1OS41MywwIDUwNy40OCw4NiA3MDkuNDcsMjQ0LjEzbDI5OS4wMyAtMzE5LjMxYy0yODUuNiwtMjM3LjA4IC02NDIuNjMsLTM2Ni4zOCAtMTAxNy4wMiwtMzY2LjM4IC0zOTIuNjcsMCAtNzYyLjkyLDE0MC41NiAtMTA1NC4xNywzOTguMTFsNDcyLjU1IDQ3Mi41OSAtNzYuOTcgNzkuN2MtMTY3LjY5LDE3My43MSAtMjYwLjA0LDQwMi40NSAtMjYwLjA0LDY0My45IDAsMjQ0LjUxIDk0LjMzLDQ3NS4yOCAyNjUuNjQsNjQ5LjdsNzcuMTYgNzguNTIgLTQ2NS4yMSA0NzkuNDJjMjg5LjMzLDI1MC4xNiA2NTQuOTIsMzg2LjczIDEwNDEuMDQsMzg2LjczIDM4OC4zNywwIDc1NS42MSwtMTM3Ljk0IDEwNDUuNjUsLTM5MC42OGwtMzA2LjM3IC0zMTEuOThjLTIwNS41OSwxNjkuMSAtNDYxLjEyLDI2MS4wNCAtNzMwLjc2LDI2MS4wNCAtMTk1Ljc5LDAgLTM4OS4xOCwtNDkuOTUgLTU1OS4zLC0xNDQuNTNsMTA5LjU4IC0xOTcuMTVjMTM2LjcxLDc1Ljk4IDI5Mi4yLDExNi4xNCA0NDkuNzIsMTE2LjE0IDI0Ny42NywwIDQ4MC40NiwtOTYuNDYgNjU1LjU3LC0yNzEuNTlsODAuNTEgLTgwLjQ5IDYyMS4zIDYzMi43NSAtNzkuMDQgNzguOThjLTM0My43NSwzNDMuOCAtODAwLjc3LDUzMy4wOSAtMTI4Ni44Niw1MzMuMDl6Ij48L3BhdGg+CiAgIDxwYXRoIGZpbGw9IiNGNkYyRUEiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTMzNzkuMDcgMjg0NC4wNGMtMjA2LjI5LC0zMDIuNSAtMzE1LjI3LC02NTYuNiAtMzE1LjI3LC0xMDI0LjEyIDAsLTM2Ny41NyAxMDkuMDIsLTcyMS43NiAzMTUuNCwtMTAyNC4zMmwxODYuMzMgMTI3LjFjLTE4MC42OCwyNjQuOTQgLTI3Ni4xOSw1NzUuMTcgLTI3Ni4xOSw4OTcuMjIgMCwzMjEuOTUgOTUuNDcsNjMyLjEzIDI3Ni4xLDg5Ny4wN2wtMTg2LjM3IDEyNy4wNXoiPjwvcGF0aD4KICA8L2c+CiA8L2c+Cjwvc3ZnPg==" alt="Coleman Invest" width="132">
+    </div>
+    <div class="hero-body">
+      <div class="eyebrow">Property of the Week</div>
+      <h1 id="d-lot">This week&rsquo;s deal</h1>
+      <p class="loc" id="d-loc">&nbsp;</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="n" id="d-yield">&mdash;</span><span class="l">Gross Yield</span></div>
+      <div class="stat"><span class="n" id="d-rent">&mdash;</span><span class="l">Per Week</span></div>
+      <div class="stat"><span class="n" id="d-vac">&mdash;</span><span class="l">Vacancy</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+
+  <section class="pitch"><p id="d-pitch">&nbsp;</p></section>
+
+  <section class="inside">
+    <h2>Inside the deal breakdown</h2>
+    <ul>
+      <li>Floor plans and configuration</li>
+      <li>Package pricing, all-in</li>
+      <li>The numbers, week by week</li>
+      <li>Suburb research and vacancy</li>
+      <li>What I confirm before you commit</li>
+      <li>Why it made the cut</li>
+    </ul>
+  </section>
+
+  <section class="gate-wrap">
+    <div class="gate">
+      <h3>The Full Deal Breakdown</h3>
+      <p>Enter your details. The full deal breakdown lands in your inbox within a minute.</p>
+      <div class="ghl-form-slot">
+        <iframe src="https://api.leadconnectorhq.com/widget/form/126vvic3wshqA1S4eUcz?notrack=true"
+          style="width:100%;border:none;min-height:520px;background:transparent;"
+          id="potw-form" title="Get the brief"></iframe>
+      </div>
+      <p class="fine">No spam. One deal email a week. Unsubscribe anytime.</p>
+      <p class="txt-cta">Prefer to talk it through first?
+        <a id="sms-link" href="sms:+61418813825?&body=Hi%20Ron%20%E2%80%94%20keen%20on%20further%20details%20on%20the%20Property%20of%20the%20Week.">Text me directly</a>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fmark">Coleman <span>Invest</span></div>
+    <p>Cashflow-first private investment office<br>
+    <a href="https://colemaninvest.au">colemaninvest.au</a> &nbsp;&middot;&nbsp; 0418 813 825</p>
+  </footer>
+
+</div>
+
+<script>
+/* ═══ EVERGREEN ARCHIVE LOADER — page never changes, deals.json does ═══
+   Link format: {FUNNEL_URL}?d={slug}&utm_...   (no ?d → latest deal)   */
+const DEALS_URL = "https://raw.githubusercontent.com/ron762/coleman-potw/main/deals.json";
+(async () => {
+  try {
+    const r = await fetch(DEALS_URL, {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    const want = new URLSearchParams(location.search).get("d");
+    const slug = (want && data.deals[want]) ? want : data.latest;
+    const d = data.deals[slug];
+    if (!d) throw new Error("no deal");
+    const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+    set("d-lot", d.lot_estate);
+    set("d-loc", d.location_line);
+    set("d-yield", d.yield);
+    set("d-rent", d.rent);
+    set("d-vac", d.vacancy);
+    if (d.pitch_html) document.getElementById("d-pitch").innerHTML = d.pitch_html;
+    if (d.hero) { const h = document.getElementById("d-hero"); h.src = d.hero; h.classList.add("show"); }
+    if (d.lot_estate) document.title = "Property of the Week — " + d.lot_estate + " — Coleman Invest";
+    const sms = document.getElementById("sms-link");
+    if (sms && d.lot_estate) sms.href = "sms:+61418813825?&body=" +
+      encodeURIComponent("Hi Ron — keen on further details on the " + d.lot_estate + ".");
+  } catch (e) {
+    document.getElementById("d-lot").textContent = "This week\u2019s featured deal";
+    document.querySelector(".stats").style.display = "none";
+    document.getElementById("d-pitch").textContent =
+      "One deal a week. Fully broken down, numbers first.";
+  }
+})();
+</script>
+</body>
+</html>
